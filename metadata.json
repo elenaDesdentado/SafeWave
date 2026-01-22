@@ -1,0 +1,8 @@
+{
+  "name": "SafeWave",
+  "description": "A retro-styled emergency response dashboard featuring real-time radio streaming, weather alerts, and AI-powered safety guidance.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

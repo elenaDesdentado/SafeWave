@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeWave | Bakelite Safety Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#b86614",
+            "primary-dark": "#8a4d0f",
+            "bakelite-cream": "#eaddcf",
+            "bakelite-off": "#d6c4b2",
+            "radio-dark": "#211911",
+            "emergency-red": "#d32f2f"
+          },
+          fontFamily: {
+            "lexend": ["Lexend", "sans-serif"]
+          },
+          boxShadow: {
+            'tactile': '0 6px 0 0 #8a4d0f',
+            'tactile-active': '0 2px 0 0 #8a4d0f',
+            'tactile-red': '0 6px 0 0 #9b2121',
+            'tactile-dark': '0 6px 0 0 #000000',
+            'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .radio-texture {
+      background-image: radial-gradient(#d6c4b2 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+    .dial-gradient {
+      background: conic-gradient(from 180deg at 50% 50%, #f3ede7 0deg, #d6c4b2 180deg, #f3ede7 360deg);
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    body {
+      overflow-x: hidden;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+</head>
+<body class="bg-[#f8f7f6] font-lexend">
+  <div id="root"></div>
+</body>
+</html>
