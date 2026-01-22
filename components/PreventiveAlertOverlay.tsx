@@ -48,7 +48,7 @@ const PreventiveAlertOverlay: React.FC<PreventiveAlertOverlayProps> = ({
             <span className="material-symbols-outlined font-black text-4xl">emergency_share</span>
             <span className="text-3xl font-black uppercase tracking-widest">I Need Help</span>
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-widest opacity-60">Call Family or Doctor</span>
+          <span className="text-[10px] font-bold uppercase tracking-widest opacity-60">Call Family</span>
         </button>
       </div>
 

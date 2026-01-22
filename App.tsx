@@ -33,8 +33,8 @@ const INITIAL_TASKS: Task[] = [
 ];
 
 const EMERGENCY_WEATHER_ALERT: WeatherAlert = {
-  title: 'RAIN WARNING',
-  description: 'Mild rainfall expected.',
+  title: 'HEAVY RAIN WARNING',
+  description: 'Intense rainfall expected. Ensure all your windows are closed.',
   active: true
 };
 
@@ -116,11 +116,26 @@ export default function App() {
   const speakEmergencyVocal = () => {
     if ('speechSynthesis' in window) {
       stopVoice();
-      const emergencyMsg = "Attention. Severe storm approaching. Please ensure all your windows are closed.";
+      const emergencyMsg = "Attention. Heavy rain expected. Please ensure all your windows are closed.";
       const utterance = new SpeechSynthesisUtterance(emergencyMsg);
+      
+      // Senior-friendly parameters
       utterance.lang = 'en-US';
-      utterance.rate = 0.4;
-      utterance.pitch = 1.0;
+      utterance.rate = 0.45; // Slower for clear comprehension
+      utterance.pitch = 1.0; // Natural pitch
+      utterance.volume = 1.0; // Maximum volume for clarity
+
+      // Voice selection logic: Find natural/female/google voices for en-US
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find(v => 
+        v.lang.startsWith('en-US') && 
+        (v.name.toLowerCase().includes('google') || v.name.toLowerCase().includes('natural') || v.name.toLowerCase().includes('female'))
+      ) || voices.find(v => v.lang.startsWith('en-US'));
+
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
       window.speechSynthesis.speak(utterance);
     }
   };
@@ -149,7 +164,7 @@ export default function App() {
       announcementPlayer.current.play().catch(() => {});
     }
     
-    // 1-second delay for the TTS voice-over as requested
+    // 1-second delay for the TTS voice-over
     setTimeout(() => {
       speakEmergencyVocal();
     }, 1000);
@@ -207,6 +222,10 @@ export default function App() {
   const handleFirstInteraction = async () => {
     if (!needsInteraction) return;
     setNeedsInteraction(false);
+    // Trigger initial voices load for some browsers
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
   };
 
   const setMode = (mode: RadioMode) => {
@@ -230,13 +249,6 @@ export default function App() {
         <Header />
 
         <main className="flex-1 p-6 flex flex-col gap-8 overflow-y-auto">
-          <button 
-            onClick={resetDemo} 
-            className="absolute top-2 right-2 z-50 text-[10px] font-black opacity-10 hover:opacity-100 bg-radio-dark text-white px-3 py-1.5 rounded-full border border-white/20"
-          >
-            RESTART DEMO
-          </button>
-
           <RadioPanel 
             mode={currentMode || RadioMode.MUSIC} 
             setMode={setMode}
@@ -281,6 +293,18 @@ export default function App() {
         )}
 
         <ContactProfileModal contact={selectedContact} onClose={() => setSelectedContact(null)} />
+
+        {/* DEMO RESET BUTTON - DISCREET AND FLOATING */}
+        <button 
+          onClick={(e) => {
+            e.stopPropagation();
+            resetDemo();
+          }} 
+          className="fixed bottom-5 right-5 z-[300] w-12 h-12 bg-radio-dark/50 text-white rounded-full flex items-center justify-center border border-white/20 shadow-xl backdrop-blur-sm opacity-50 hover:opacity-100 transition-all active:scale-90"
+          title="Restart Demo"
+        >
+          <span className="material-symbols-outlined">refresh</span>
+        </button>
 
         {needsInteraction && isPowerOn && (
           <div className="fixed inset-0 z-[60] bg-black/10 flex items-center justify-center pointer-events-none">
